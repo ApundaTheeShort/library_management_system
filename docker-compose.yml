@@ -1,0 +1,25 @@
+services:
+  mysql:
+    image: mysql:8.0              # MySQL version
+    container_name: mysql-container
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password    # Root password
+      MYSQL_DATABASE: demo_db          # Default database
+      MYSQL_USER: demo_user                   # Custom user
+      MYSQL_PASSWORD: demo_password           # Password for custom user
+    ports:
+      - "3307:3306"                         # Host:Container
+    volumes:
+      - db_data:/var/lib/mysql              # Persist MySQL data
+  
+  adminer:
+    image: adminer
+    container_name: adminer_ui
+    ports:
+      - "8080:8080"
+    depends_on:
+      - mysql 
+
+volumes:
+  db_data:
